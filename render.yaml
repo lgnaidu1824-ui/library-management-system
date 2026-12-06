@@ -1,0 +1,22 @@
+# Render Blueprint: Render reads this file and sets up the website by itself.
+services:
+  - type: web
+    name: library-management-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL        # paste your TiDB Cloud connection string when Render asks
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_NAME
+        value: library_db
+      - key: DB_TIMEZONE
+        value: "+05:30"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: "22.14.0"
